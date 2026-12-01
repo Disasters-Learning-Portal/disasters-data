@@ -1,0 +1,77 @@
+{
+  "id": "LHASA_Hazard_Today_TEST",
+  "type": "Collection",
+  "stac_version": "1.0.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/web-map-links/v1.2.0/schema.json"
+  ],
+  "title": "Landslide Hazard Assessment for Situational Awareness (LHASA) - Today",
+  "description": "The Landslide Hazard Assessment for Situational Awareness (LHASA) model provides near-real-time estimates of landslide hazard based on satellite-derived precipitation, antecedent soil moisture, and land-surface characteristics. This collection provides the latest global landslide hazard nowcast at approximately 1 km spatial resolution and is updated every 12 hours.",
+  "license": "proprietary",
+  "keywords": [
+    "landslides",
+    "landslide hazard",
+    "LHASA",
+    "precipitation",
+    "soil moisture",
+    "nowcast",
+    "near-real-time"
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -180,
+          -60,
+          180,
+          60
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "providers": [
+    {
+      "url": "https://landslides.nasa.gov/",
+      "name": "NASA Goddard Space Flight Center (GSFC)",
+      "roles": [
+        "producer",
+        "processor"
+      ]
+    },
+    {
+      "url": "https://gis.earthdata.nasa.gov/",
+      "name": "NASA Earthdata GIS",
+      "roles": [
+        "host"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "rel": "wms",
+      "href": "https://gis.earthdata.nasa.gov/portal/services/Landslides/LHASA_Hazard_Today/ImageServer/WMSServer",
+      "type": "image/png",
+      "title": "Visualized through a WMS",
+      "wms:layers": [
+        "LHASA_Hazard_Today"
+      ],
+      "wms:styles": [
+        ""
+      ]
+    }
+  ],
+  "summaries": {},
+  "time_interval": "PT12H",
+  "temporal_frequency": "twice daily",
+  "dashboard:is_periodic": false,
+  "dashboard:time_density": "day",
+  "dashboard:time_interval": "PT12H"
+}
