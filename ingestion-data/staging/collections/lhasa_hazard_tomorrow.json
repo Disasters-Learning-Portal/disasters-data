@@ -1,0 +1,100 @@
+{
+  "id": "lhasa_hazard_tomorrow",
+  "type": "Collection",
+  "stac_version": "1.0.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/web-map-links/v1.2.0/schema.json"
+  ],
+  "title": "Landslide Hazard Assessment for Situational Awareness (LHASA) - Tomorrow",
+  "description": "This layer depicts the forecast relative likelihood of landslides for the following day. NASA’s Landslide Hazard Assessment for Situational Awareness (LHASA) version 2.1 applies machine learning to GPM precipitation estimates and SMAP antecedent soil moisture to assess landslide hazard globally. The forecast product incorporates GEOS-FP rainfall forecasts to estimate anticipated landslide hazard. The product has a grid spacing of 30 arcseconds (~1 km) and is refreshed twice daily. LHASA supports global situational awareness rather than site-specific hazard assessment. Forecast landslide hazard is subject to uncertainty in predicted meteorological conditions. This layer is refreshed as new model outputs become available and does not provide access to a historical archive.",
+  "license": "CC0-1.0",
+  "keywords": [
+    "LHASA",
+    "NASA",
+    "NASA Disasters Program",
+    "landslides",
+    "landslide hazard",
+    "GPM",
+    "SMAP",
+    "GEOS-FP",
+    "precipitation",
+    "soil moisture",
+    "near-real-time",
+    "forecast"
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -180,
+          -60,
+          180,
+          60
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "providers": [
+    {
+      "name": "NASA Goddard Space Flight Center (GSFC)",
+      "roles": [
+        "producer",
+        "processor"
+      ],
+      "url": "https://landslides.nasa.gov/"
+    },
+    {
+      "name": "NASA Earthdata GIS",
+      "roles": [
+        "host"
+      ],
+      "url": "https://gis.earthdata.nasa.gov/"
+    }
+  ],
+  "links": [
+    {
+      "href": "https://gis.earthdata.nasa.gov/portal/services/Landslides/LHASA_Hazard_Tomorrow/ImageServer/WMSServer",
+      "rel": "wms",
+      "type": "image/png",
+      "title": "Visualized through a WMS",
+      "wms:layers": [
+        "LHASA_Hazard_Tomorrow"
+      ],
+      "wms:styles": [
+        ""
+      ]
+    },
+    {
+      "href": "https://gis.earthdata.nasa.gov/portal/home/item.html?id=805b76ae2b1c48bf8a09d58f1fdd0e4f",
+      "rel": "via",
+      "type": "text/html",
+      "title": "NASA Earthdata GIS - LHASA Hazard Tomorrow"
+    },
+    {
+      "href": "https://gis.earthdata.nasa.gov/portal/home/item.html?id=9e65a60a305b458bba6330baa93c0238",
+      "rel": "via",
+      "type": "text/html",
+      "title": "NASA Earthdata GIS - Landslide Hazard Nowcast and Exposure (LHASA)"
+    },
+    {
+      "href": "https://doi.org/10.3389/feart.2021.640043",
+      "rel": "describedby",
+      "type": "text/html",
+      "title": "Stanley et al. (2021) - Data-Driven Landslide Nowcasting at the Global Scale"
+    }
+  ],
+  "summaries": {},
+  "time_interval": "PT12H",
+  "temporal_frequency": "twice daily",
+  "dashboard:is_periodic": false,
+  "dashboard:time_density": "day",
+  "dashboard:time_interval": "PT12H"
+}
