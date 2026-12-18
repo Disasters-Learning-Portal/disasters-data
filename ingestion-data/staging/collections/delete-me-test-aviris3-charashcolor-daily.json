@@ -1,0 +1,131 @@
+{
+  "id": "delete-me-test-aviris3-charashcolor-daily",
+  "type": "Collection",
+  "links": [
+    {
+      "rel": "items",
+      "type": "application/geo+json",
+      "href": "https://dev.disasters.openveda.cloud/api/stac/collections/aviris3-charashcolor-daily/items",
+      "auth:refs": [
+        "oidc"
+      ]
+    },
+    {
+      "rel": "parent",
+      "type": "application/json",
+      "href": "https://dev.disasters.openveda.cloud/api/stac/"
+    },
+    {
+      "rel": "root",
+      "type": "application/json",
+      "href": "https://dev.disasters.openveda.cloud/api/stac/"
+    },
+    {
+      "rel": "self",
+      "type": "application/json",
+      "href": "https://dev.disasters.openveda.cloud/api/stac/collections/aviris3-charashcolor-daily",
+      "auth:refs": [
+        "oidc"
+      ]
+    },
+    {
+      "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+      "type": "application/schema+json",
+      "title": "Queryables",
+      "href": "https://dev.disasters.openveda.cloud/api/stac/collections/aviris3-charashcolor-daily/queryables"
+    }
+  ],
+  "title": "AVIRIS-3 Relative Char and Ash Product (Color)",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -118.738992924268,
+          34.0178522817049,
+          -117.989261588903,
+          34.225342430957
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2025-01-11 00:00:00+00",
+          "2025-01-11 23:59:59+00"
+        ]
+      ]
+    }
+  },
+  "license": "CC0-1.0",
+  "renders": {
+    "dashboard": {
+      "bidx": [
+        1,
+        2,
+        3
+      ],
+      "assets": [
+        "charashcolor"
+      ],
+      "nodata": 0
+    },
+    "charashcolor": {
+      "bidx": [
+        1,
+        2,
+        3
+      ],
+      "assets": [
+        "charashcolor"
+      ],
+      "nodata": 0
+    }
+  },
+  "providers": [
+    {
+      "url": "https://www.earthdata.nasa.gov/dashboard/",
+      "name": "NASA AVIRIS-3",
+      "roles": [
+        "producer"
+      ]
+    },
+    {
+      "url": "https://disasters.openveda.cloud",
+      "name": "NASA Disasters Program",
+      "roles": [
+        "host"
+      ]
+    }
+  ],
+  "summaries": {
+    "datetime": [
+      "2025-01-11T00:00:00Z"
+    ]
+  },
+  "description": "Pre-rendered pseudo-color visualization of the AVIRIS-3 Relative Char and Ash Product.  This product shows the char/ash fraction of each pixel based on airborne imaging spectroscopy measurements from NASA JPL AVIRIS-3. The surface reflectance was first estimated using ISOFIT, after which a Spectral Unmixing algorithm was used to determine the amount of char and ash within each pixel, based on the MESMA approach. See credits for citations and more information on ISOFIT, Spectral Unmixing, and the MESMA approach. The char/ash fractional cover value is displayed as a single band pseudo-color grayscale, with thresholds at minimum detectable bounds of 50% and 80% char/ash fractional cover.\n\nThe product describes the relative amount of char and ash (0-1) within each pixel. In order to deliver a product with low latency, the endmember library used was constrained to that common to a Southern California urban environment, and manual masking was also used. Locations that are heavily shaded may have errant solutions. The product also only indicates the char/ash fraction of the exposed surface - not what lies underneath. Areas covered by ash, for example, may express as having a fraction despite having only a thin coating of ash on top.\n\nThis is a research grade product with known false positives and false negatives. Improvements to product accuracy are ongoing and linear spectral mixture model was used to approximate char/ash fractional cover; however, due to multiple scattering effects of complex surfaces, actual the relationship between observed char/ash reflectance and actual char/ash abundance may be non-linear.\n\nThe color rendering is baked into the pixels as an 8-bit RGB image; the underlying 0-1 fractional values are served separately by the aviris3-charash-daily collection.",
+  "item_assets": {
+    "cog_default": {
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "roles": [
+        "data",
+        "layer"
+      ],
+      "title": "Default COG Layer",
+      "description": "Cloud optimized default layer to display on map"
+    }
+  },
+  "stac_version": "1.0.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/render/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/item-assets/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/authentication/v1.1.0/schema.json"
+  ],
+  "dashboard:is_periodic": false,
+  "dashboard:time_interval": "P1D",
+  "auth:schemes": {
+    "oidc": {
+      "type": "openIdConnect",
+      "openIdConnectUrl": "https://auth.openveda.cloud/realms/disasters/.well-known/openid-configuration"
+    }
+  }
+}
